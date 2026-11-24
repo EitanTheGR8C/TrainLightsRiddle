@@ -11,10 +11,26 @@ namespace TrainLightsRiddle
         
         static void Main(string[] args)
         {
-            BinNode<bool> list = CreateRandomTrain(0);
-            //PrintCircular(list);
-            int a = FindLength(list);
-            Console.WriteLine(a);
+            bool c1 = Check("Empty train", FindLength(null) == 0);
+
+            bool c2 = Check("One false node",
+                FindLength(BinNodeUtils.BuildCircular(new bool[] { false })) == 1);
+
+            bool c3 = Check("Four true nodes",
+                FindLength(BinNodeUtils.BuildCircular(new bool[] { true, true, true, true })) == 4);
+
+            bool c4 = Check("Two mixed nodes",
+                FindLength(BinNodeUtils.BuildCircular(new bool[] { false, true })) == 2);
+
+            bool c5 = Check("Five false nodes",
+                FindLength(BinNodeUtils.BuildCircular(new bool[] { false, false, false, false, false })) == 5);
+
+            Check("All checks", c1 && c2 && c3 && c4 && c5);
+        }
+        public static bool Check(string name, bool condition)
+        {
+            Console.WriteLine(name + ": " + condition);
+            return condition;
         }
 
         public static BinNode<bool> CreateRandomTrain(int length)
