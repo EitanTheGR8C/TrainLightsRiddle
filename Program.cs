@@ -8,22 +8,26 @@ namespace TrainLightsRiddle
 {
     internal class Program
     {
-        
+
         static void Main(string[] args)
         {
-            bool c1 = Check("Empty train", FindLength(null) == 0);
+            bool c1 = Check("Empty train", BinNodeUtils.FindLength(null) == 0);
 
-            bool c2 = Check("One false node",
-                FindLength(BinNodeUtils.BuildCircular(new bool[] { false })) == 1);
+            BinNode<bool> train = BinNodeUtils.BuildList(new bool[] { false });
+            BinNodeUtils.ToCircular(train);
+            bool c2 = Check("One false node", BinNodeUtils.FindLength(train) == 1);
 
-            bool c3 = Check("Four true nodes",
-                FindLength(BinNodeUtils.BuildCircular(new bool[] { true, true, true, true })) == 4);
+            train = BinNodeUtils.BuildList(new bool[] { true, true, true, true });
+            BinNodeUtils.ToCircular(train);
+            bool c3 = Check("Four true nodes", BinNodeUtils.FindLength(train) == 4);
 
-            bool c4 = Check("Two mixed nodes",
-                FindLength(BinNodeUtils.BuildCircular(new bool[] { false, true })) == 2);
+            train = BinNodeUtils.BuildList(new bool[] { false, true });
+            BinNodeUtils.ToCircular(train);
+            bool c4 = Check("Two mixed nodes", BinNodeUtils.FindLength(train) == 2);
 
-            bool c5 = Check("Five false nodes",
-                FindLength(BinNodeUtils.BuildCircular(new bool[] { false, false, false, false, false })) == 5);
+            train = BinNodeUtils.BuildList(new bool[] { false, false, false, false, false });
+            BinNodeUtils.ToCircular(train);
+            bool c5 = Check("Five false nodes", BinNodeUtils.FindLength(train) == 5);
 
             Check("All checks", c1 && c2 && c3 && c4 && c5);
         }

@@ -481,6 +481,47 @@ namespace TrainLightsRiddle
             first.SetLeft(last);
             return first;
         }
+        public static void ToCircular(BinNode<bool> first)
+        {
+            if (first == null)
+                return;
+
+            BinNode<bool> last = first;
+            while (last.GetRight() != null)
+                last = last.GetRight();
+
+            last.SetRight(first);
+            first.SetLeft(last);
+        }
+        public static int FindLength(BinNode<bool> list)
+        {
+            if (list == null)
+                return 0;
+
+            list.SetValue(false);
+
+            while (true)
+            {
+                int cnt = 1;
+                list = list.GetRight();
+
+                while (list.GetValue())
+                {
+                    list = list.GetRight();
+                    cnt++;
+                }
+
+                list.SetValue(true);
+
+                for (int i = 0; i < cnt; i++)
+                {
+                    list = list.GetLeft();
+                }
+
+                if (list.GetValue())
+                    return cnt;
+            }
+        }
 
         //If q starts at p, the condition q != p is false before the first iteration,
         //so a regular while loop never runs and nothing is printed.
